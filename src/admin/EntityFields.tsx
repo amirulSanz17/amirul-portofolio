@@ -108,7 +108,8 @@ export default function EntityFields({
                 }}
               />
               <span className="admin-muted">
-                JPG, PNG, GIF, WebP, AVIF. Maksimal 8 MB.
+                JPG, PNG, GIF, WebP, AVIF. Maksimal 8 MB per gambar.
+                {field.type === "images" ? " Pilih satu atau beberapa gambar sekaligus." : ""}
               </span>
 
               {(form[field.name] ?? "")

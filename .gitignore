@@ -22,6 +22,8 @@ logs/
 .cursor*
 .claude
 .agents*
+.tsupgrader*
+.DESIGN.md
 
 
 # Platform-managed agentplat state, not project source. In the

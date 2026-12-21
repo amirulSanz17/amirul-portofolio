@@ -1,220 +1,118 @@
-# Portfolio Personal — Amirul Ichsandina
+# Amirul Ichsandina | Personal Portfolio
 
-Website portfolio pribadi yang menampilkan profil, pengalaman kerja, project, pencapaian, aktivitas, keterampilan, dan informasi kontak secara modern dan rapi. Proyek ini dibuat dengan React, TypeScript, dan Tailwind CSS v4, dengan fokus pada tampilan yang profesional, responsif, dan mudah dikelola dari satu sumber data.
+Website portofolio pribadi untuk menampilkan profil, keterampilan, pengalaman, proyek, pencapaian, aktivitas, dan kontak Amirul Ichsandina. Aplikasi dibuat dengan React dan TypeScript, menggunakan Supabase untuk data konten yang dikelola melalui panel admin.
 
-## Tentang Website Ini
+## Fitur
 
-Portofolio ini berfungsi sebagai ruang digital untuk memperkenalkan diri secara profesional kepada recruiter, client, rekan kerja, maupun komunitas. Di dalamnya terdapat beberapa section penting seperti:
+- Halaman portofolio dengan bagian Home, About, Skills, Experience, Projects, Achievements, Activities, dan Contact.
+- Tema gelap dan terang. Pilihan tema disimpan di browser.
+- Experience, Projects, Achievements, dan Activities ditampilkan dalam carousel. Detail konten dan gambar dapat dibuka dari kartu.
+- Panel admin untuk menambah, melihat, mengubah, dan menghapus konten.
+- Dashboard admin menampilkan jumlah data untuk setiap kategori.
+- Foto profil dan aset lokal disimpan di `public/images/`; foto yang diunggah dari admin menggunakan Supabase Storage.
+- Layout menyesuaikan layar desktop, tablet, dan ponsel.
 
-- Hero section dengan profil singkat
-- About / biodata personal
-- Skill dan kompetensi
-- Pengalaman kerja dan kontribusi
-- Project yang pernah dibangun
-- Achievement dan penghargaan
-- Aktivitas organisasi dan kegiatan
-- Informasi kontak serta sosial media
+## Teknologi
 
-Tujuannya adalah menampilkan identitas, kemampuan teknis, serta perjalanan profesional dengan tampilan yang modern dan mudah dibaca.
-
----
-
-## Teknologi yang Digunakan
-
-- React 19
-- TypeScript
-- Tailwind CSS v4
+- React 19 dan TypeScript
 - Vite 8
-- No backend — seluruh konten dikelola dari file data tunggal
+- Tailwind CSS 4
+- Supabase JavaScript client untuk database, autentikasi, dan Storage
+- pnpm
 
----
+Versi Node.js dan pnpm proyek ditetapkan di `.mise.toml` (Node.js 22 dan pnpm 10.34.3).
 
-## Fitur Utama
+## Menjalankan secara lokal
 
-- Tampilan responsif untuk desktop, tablet, dan mobile
-- Desain portfolio yang modern dan minimalis
-- Data konten disimpan terpusat di `src/data/portfolio.ts`
-- Section project dan experience yang mudah diperbarui
-- Support galeri foto untuk project, achievement, dan activity
-- Integrasi link GitHub, LinkedIn, dan email
-
----
-
-## Cara Menjalankan Project
+Pastikan Node.js dan pnpm tersedia, lalu jalankan dari root proyek:
 
 ```bash
-# install dependencies
 pnpm install
+```
 
-# jalankan development server
+Buat `.env.local` dengan variabel berikut:
+
+```env
+VITE_SUPABASE_URL=https://<project-ref>.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=<supabase-publishable-key>
+```
+
+Jalankan development server:
+
+```bash
 pnpm dev
 ```
 
-Setelah itu, buka browser pada:
+Buka `http://localhost:5173`. Vite dikonfigurasi untuk memakai port 5173 secara ketat, sehingga server akan gagal mulai jika port tersebut sedang digunakan.
 
-```bash
-http://localhost:5173
-```
+Variabel dengan awalan `VITE_` tersedia di browser. Gunakan publishable key Supabase, bukan `service_role` key atau kredensial rahasia. File `.env*` sudah dikecualikan dari Git.
 
-Jika port berubah, gunakan port yang ditampilkan di terminal.
+## Supabase
 
----
+Aplikasi memerlukan project Supabase dan kedua variabel environment di atas. Buat tabel berikut agar section publik dan dashboard admin dapat memuat konten:
 
-## Struktur Project
+| Tabel | Konten |
+| --- | --- |
+| `experiences` | Pengalaman |
+| `projects` | Proyek |
+| `achievements` | Pencapaian |
+| `activities` | Aktivitas |
 
-```bash
-src/
-├── components/         # Semua section UI website
-│   ├── Navbar.tsx
-│   ├── Hero.tsx
-│   ├── About.tsx
-│   ├── Skills.tsx
-│   ├── Experience.tsx
-│   ├── Projects.tsx
-│   ├── Achievements.tsx
-│   ├── Activities.tsx
-│   ├── Contact.tsx
-│   ├── Footer.tsx
-│   └── Lightbox.tsx
-├── data/
-│   └── portfolio.ts    # File utama untuk mengubah konten portfolio
-├── hooks/
-│   └── useInView.ts
-├── App.tsx
-├── main.tsx
-├── index.css
-└── vite-env.d.ts
+Komponen publik membaca data dari tabel tersebut. Panel admin menggunakan Supabase Auth untuk login dan Supabase Storage bucket bernama `portfolio` untuk foto. Siapkan skema, Row Level Security (RLS), policy akses admin, dan bucket Storage sesuai kebutuhan proyek sebelum menggunakan fitur admin. Contoh struktur tabel dan policy tersedia di [BACKEND.md](BACKEND.md).
 
-public/
-└── images/             # Folder untuk menyimpan foto dan gambar portfolio
-    ├── profile/
-    ├── experience/
-    ├── projects/
-    ├── achievements/
-    └── activities/
-```
+Buka `/admin` untuk panel admin. Pengguna harus masuk dengan akun yang diizinkan oleh konfigurasi admin aplikasi dan policy Supabase. Data profil, kontak, dan keterampilan tetap dikelola di `src/data/portfolio.ts`.
 
----
+## Build dan pemeriksaan
 
-## Cara Mengubah Konten Portfolio
-
-Semua data utama berada di file:
-
-- `src/data/portfolio.ts`
-
-Dengan mengubah file ini, Anda dapat mengganti:
-
-- nama dan profil
-- bio singkat
-- kontak
-- skill
-- pengalaman kerja
-- project
-- achievement
-- activity
-- foto profil dan galeri
-
-### Contoh mengubah profil
-
-```ts
-export const profile = {
-  name: "Amirul Ichsandina",
-  email: "email-kamu@gmail.com",
-  github: "https://github.com/username-kamu",
-  linkedin: "https://linkedin.com/in/username-kamu",
-  location: "Karawang, Indonesia",
-};
-```
-
-### Contoh menambah pengalaman kerja
-
-```ts
-{
-  id: "exp-4",
-  company: "Nama Perusahaan",
-  position: "Posisi Kamu",
-  location: "Kota, Indonesia",
-  date: "Jan 2026 – Jul 2026",
-  image: "/images/experience/nama/cover.jpg",
-  description: "Deskripsi singkat tentang pengalaman kerja.",
-  responsibilities: [
-    "Tanggung jawab 1",
-    "Tanggung jawab 2",
-  ],
-  skills: ["Skill 1", "Skill 2"],
-  gallery: [
-    "/images/experience/nama/foto-1.jpg",
-    "/images/experience/nama/foto-2.jpg",
-  ],
-}
-```
-
-### Contoh menambah project
-
-```ts
-{
-  id: "proj-4",
-  name: "Nama Project",
-  description: "Deskripsi singkat project.",
-  role: "Full Stack Developer",
-  category: "Web Application",
-  tech: ["Laravel", "MySQL"],
-  image: "/images/projects/nama/cover.jpg",
-  github: "https://github.com/username/repo",
-  demo: null,
-  problem: "Masalah yang diselesaikan.",
-  solution: "Solusi yang dibangun.",
-  features: ["Fitur 1", "Fitur 2"],
-  screenshots: [
-    "/images/projects/nama/ss-1.jpg",
-  ],
-}
-```
-
----
-
-## Menambahkan Foto
-
-Tempatkan foto yang ingin ditampilkan ke folder public sesuai kategori:
-
-- `public/images/profile/`
-- `public/images/experience/`
-- `public/images/projects/`
-- `public/images/achievements/`
-- `public/images/activities/`
-
-Contoh path foto:
-
-```ts
-const PROFILE_PHOTO = "/images/profile/foto-saya.jpg";
-```
-
----
-
-## Build untuk Produksi
+Buat build produksi:
 
 ```bash
 pnpm build
 ```
 
-Hasil build akan dibuat di folder:
+Hasil build tersedia di `dist/`. Untuk menjalankan pemeriksaan tipe TypeScript:
 
 ```bash
-dist/
+pnpm exec tsc --noEmit
 ```
 
-Folder tersebut siap di-deploy ke Vercel, Netlify, atau hosting lain yang mendukung static site.
+Perintah lain yang tersedia:
 
----
+```bash
+pnpm preview
+pnpm format
+```
 
-## Dokumentasi Tambahan
+## Struktur proyek
 
-Untuk panduan deployment lebih lengkap, lihat file:
+```text
+src/
+├── admin/                 # Login, dashboard, dan pengelola konten admin
+│   ├── entity-manager/    # Form, penyimpanan, dan repository konten
+│   ├── experiences/
+│   ├── projects/
+│   ├── achievements/
+│   └── activities/
+├── components/            # Bagian halaman portofolio dan komponen detail
+│   └── projects/
+├── data/
+│   └── portfolio.ts       # Profil, kontak, keterampilan, dan tipe data
+├── hooks/                 # Hook tema dan visibilitas elemen
+├── lib/
+│   └── supabase.ts        # Inisialisasi klien Supabase
+├── styling/               # Token, komponen, admin, dan responsive styles
+├── utils/                 # Utilitas rentang tanggal dan layout grid
+├── App.tsx                # Pemilih halaman portofolio atau admin
+├── index.css              # Impor stylesheet
+└── main.tsx               # Entry point React
 
-- `DEPLOY.md`
+public/
+└── images/                # Aset lokal yang disajikan langsung
+```
 
----
+## Sumber data
 
-## Kesimpulan
-
-Proyek ini dibuat sebagai personal portfolio website yang modern, profesional, dan mudah dikelola. Dengan struktur data yang terorganisir, Anda dapat memperbarui isi portofolio tanpa perlu mengubah banyak komponen UI secara manual.
+- Profil, informasi kontak, dan keterampilan berasal dari `src/data/portfolio.ts`.
+- Experience, Projects, Achievements, dan Activities berasal dari Supabase. Mengubah array dengan tipe yang sama di `portfolio.ts` tidak mengubah data yang ditampilkan pada empat section tersebut.
+- Foto profil Hero dan About ditentukan di komponen masing-masing. Aset lokal yang digunakan harus berada di bawah `public/`.
+- Data pada empat tabel Supabase dapat dikelola dari `/admin` setelah konfigurasi Supabase selesai.

@@ -1,4 +1,5 @@
 import { formatDateRange, parseDateRange } from "../../utils/dateRange"
+import { normalizeImageList } from "../../utils/imageList"
 
 import type { AdminField, EntityFormData, EntityRow } from "../types"
 
@@ -24,8 +25,14 @@ export function createEntityForm(
       return
     }
 
-    if (field.type === "list" || field.type === "images") {
+    if (field.type === "list") {
       form[field.name] = Array.isArray(value) ? value.join("\n") : ""
+
+      return
+    }
+
+    if (field.type === "images") {
+      form[field.name] = normalizeImageList(value).join("\n")
 
       return
     }

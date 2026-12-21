@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import type { Project } from "../data/portfolio"
 import { supabase } from "../lib/supabase"
 import { sortByLatestDate } from "../utils/dateRange"
+import { normalizeImageList } from "../utils/imageList"
 import ContentCarousel from "./ContentCarousel"
 import { ProjectModal } from "./projects/ProjectModal"
 
@@ -76,7 +77,7 @@ export default function Projects() {
             problem: project.problem ?? "",
             solution: project.solution ?? "",
             features: project.features ?? [],
-            screenshots: project.screenshots ?? [],
+            screenshots: normalizeImageList(project.screenshots),
           })),
         )
 

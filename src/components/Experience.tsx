@@ -3,6 +3,7 @@ import { type Experience } from "../data/portfolio"
 import Lightbox from "./Lightbox"
 import ContentCarousel from "./ContentCarousel"
 import { sortByLatestDate } from "../utils/dateRange"
+import { normalizeImageList } from "../utils/imageList"
 import { supabase } from "../lib/supabase"
 
 /* ── shared close button ── */
@@ -316,7 +317,7 @@ export default function Experience() {
               description: row.description ?? "",
               responsibilities: row.responsibilities ?? [],
               skills: row.skills ?? [],
-              gallery: row.gallery ?? [],
+              gallery: normalizeImageList(row.gallery),
             })),
           ),
         )

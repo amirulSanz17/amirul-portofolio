@@ -3,6 +3,7 @@ import { type Activity } from "../data/portfolio"
 import Lightbox from "./Lightbox"
 import ContentCarousel from "./ContentCarousel"
 import { sortByLatestDate } from "../utils/dateRange"
+import { normalizeImageList } from "../utils/imageList"
 import { supabase } from "../lib/supabase"
 
 const FILTERS = [
@@ -356,7 +357,7 @@ export default function Activities() {
               location: row.location ?? "",
               description: row.description ?? "",
               image: row.image ?? "",
-              gallery: row.gallery ?? [],
+              gallery: normalizeImageList(row.gallery),
               whatIDid: row.what_i_did ?? "",
               whatILearned: row.what_i_learned ?? "",
               skillsUsed: row.skills_used ?? [],

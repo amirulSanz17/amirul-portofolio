@@ -3,6 +3,7 @@ import { type Achievement } from "../data/portfolio"
 import Lightbox from "./Lightbox"
 import ContentCarousel from "./ContentCarousel"
 import { sortByLatestDate } from "../utils/dateRange"
+import { normalizeImageList } from "../utils/imageList"
 import { supabase } from "../lib/supabase"
 
 const badge: Record<string, {
@@ -293,7 +294,7 @@ export default function Achievements() {
               description: row.description ?? "",
               role: row.role ?? "",
               image: row.image ?? "",
-              gallery: row.gallery ?? [],
+              gallery: normalizeImageList(row.gallery),
             })),
           ),
         )
