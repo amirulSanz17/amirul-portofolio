@@ -24,9 +24,9 @@ const config: EntityConfig = {
 
     { name: "image", label: "Cover image", type: "image" },
 
-    { name: "github", label: "GitHub URL", type: "url" },
+    { name: "github", label: "GitHub URL (opsional)", type: "url" },
 
-    { name: "demo", label: "Demo URL", type: "url" },
+    { name: "demo", label: "Demo URL (opsional)", type: "url" },
 
     { name: "problem", label: "Problem", type: "textarea" },
 

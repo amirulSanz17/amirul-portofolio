@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { type Experience } from "../data/portfolio"
 import Lightbox from "./Lightbox"
 import ContentCarousel from "./ContentCarousel"
-import { sortByLatestDate } from "../utils/dateRange"
+import { formatDateRangeValue, sortByLatestDate } from "../utils/dateRange"
 import { normalizeImageList } from "../utils/imageList"
 import { supabase } from "../lib/supabase"
 
@@ -312,7 +312,7 @@ export default function Experience() {
               company: row.company ?? "",
               position: row.position ?? "",
               location: row.location ?? "",
-              date: row.date ?? "",
+              date: formatDateRangeValue(row.date ?? ""),
               image: row.image ?? "",
               description: row.description ?? "",
               responsibilities: row.responsibilities ?? [],

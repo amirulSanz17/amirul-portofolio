@@ -16,9 +16,9 @@ export function createEntityForm(
     if (field.type === "date-range") {
       const range = parseDateRange(value == null ? "" : String(value))
 
-      form[`${field.name}_start`] = range.startDate
+      form[`${field.name}_start`] = range.startDate.slice(0, 7)
 
-      form[`${field.name}_end`] = range.endDate
+      form[`${field.name}_end`] = range.endDate.slice(0, 7)
 
       form[`${field.name}_current`] = String(range.current)
 
@@ -102,6 +102,6 @@ export function validateEntityDateRange(
   const current = form[`${dateField.name}_current`] === "true"
 
   return start && end && !current && end < start
-    ? "Tanggal akhir tidak boleh sebelum tanggal mulai."
+    ? "Bulan akhir tidak boleh sebelum bulan mulai."
     : null
 }

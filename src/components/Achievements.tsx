@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { type Achievement } from "../data/portfolio"
 import Lightbox from "./Lightbox"
 import ContentCarousel from "./ContentCarousel"
-import { sortByLatestDate } from "../utils/dateRange"
+import { formatDateRangeValue, sortByLatestDate } from "../utils/dateRange"
 import { normalizeImageList } from "../utils/imageList"
 import { supabase } from "../lib/supabase"
 
@@ -288,7 +288,7 @@ export default function Achievements() {
               title: row.title ?? "",
               event: row.event ?? "",
               organizer: row.organizer ?? "",
-              date: row.date ?? "",
+              date: formatDateRangeValue(row.date ?? ""),
               position: row.position ?? "",
               positionColor: row.position_color ?? "blue",
               description: row.description ?? "",
@@ -342,6 +342,9 @@ export default function Achievements() {
             >
               {achievements.map((ach) => {
                 const b = badge[ach.positionColor] ?? badge.blue
+                const eventDate = [ach.event, ach.date]
+                  .filter(Boolean)
+                  .join(" · ")
                 return (
                   <article
                     key={ach.id}
@@ -367,33 +370,30 @@ export default function Achievements() {
                     </div>
 
                     <div style={{ padding: "1.25rem" }}>
-                      <p
-                        className="achievement-status"
-                        style={{ color: b.color }}
-                      >
-                        {b.label}
-                      </p>
-                      <p
-                        style={{
-                          fontSize: "0.72rem",
-                          color: "var(--fg-muted)",
-                          marginBottom: "0.35rem",
-                        }}
-                      >
-                        {ach.event} · {ach.date}
-                      </p>
                       <h3
                         style={{
                           fontFamily: "'Instrument Sans', sans-serif",
                           fontSize: "0.95rem",
                           fontWeight: 700,
                           color: "var(--fg)",
-                          marginBottom: "0.5rem",
+                          marginBottom: "0.2rem",
                           lineHeight: 1.35,
                         }}
                       >
                         {ach.title}
                       </h3>
+                      <p
+                        style={{
+                          fontSize: "0.82rem",
+                          color: "var(--fg-muted)",
+                          marginBottom: "0.8rem",
+                        }}
+                      >
+                        <span style={{ color: b.color, fontWeight: 600 }}>
+                          {b.label}
+                        </span>
+                        {eventDate && ` · ${eventDate}`}
+                      </p>
                       <p
                         style={{
                           fontSize: "0.82rem",

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { type Activity } from "../data/portfolio"
 import Lightbox from "./Lightbox"
 import ContentCarousel from "./ContentCarousel"
-import { sortByLatestDate } from "../utils/dateRange"
+import { formatDateRangeValue, sortByLatestDate } from "../utils/dateRange"
 import { normalizeImageList } from "../utils/imageList"
 import { supabase } from "../lib/supabase"
 
@@ -353,7 +353,7 @@ export default function Activities() {
               id: row.id,
               title: row.title ?? "",
               category: row.category ?? "Other",
-              date: row.date ?? "",
+              date: formatDateRangeValue(row.date ?? ""),
               location: row.location ?? "",
               description: row.description ?? "",
               image: row.image ?? "",
@@ -443,11 +443,10 @@ export default function Activities() {
               itemCount={filtered.length}
             >
               {filtered.map((act) => {
-                const color = catColor[act.category] ?? "var(--fg-muted)"
                 return (
                   <article
                     key={act.id}
-                    className="card act-card"
+                    className="card"
                     style={{ overflow: "hidden" }}
                   >
                     <div
@@ -466,42 +465,16 @@ export default function Activities() {
                         width={800}
                         height={600}
                       />
-                      <span
-                        style={{
-                          position: "absolute",
-                          top: "0.6rem",
-                          left: "0.6rem",
-                          fontSize: "0.68rem",
-                          fontWeight: 600,
-                          color,
-                          padding: "0.15rem 0.55rem",
-                          background: "var(--bg)",
-                          border: "1px solid var(--border)",
-                          borderRadius: 4,
-                          cursor: "default",
-                        }}
-                      >
-                        {act.category}
-                      </span>
                     </div>
 
-                    <div style={{ padding: "1.1rem" }}>
-                      <p
-                        style={{
-                          fontSize: "0.7rem",
-                          color: "var(--fg-muted)",
-                          marginBottom: "0.3rem",
-                        }}
-                      >
-                        {act.date} · {act.location}
-                      </p>
+                    <div style={{ padding: "1.25rem" }}>
                       <h3
                         style={{
                           fontFamily: "'Instrument Sans', sans-serif",
                           fontSize: "0.93rem",
                           fontWeight: 700,
                           color: "var(--fg)",
-                          marginBottom: "0.4rem",
+                          marginBottom: "0.2rem",
                           lineHeight: 1.35,
                         }}
                       >
@@ -509,26 +482,36 @@ export default function Activities() {
                       </h3>
                       <p
                         style={{
-                          fontSize: "0.8rem",
-                          color: "var(--fg-secondary)",
-                          lineHeight: 1.65,
-                          marginBottom: "0.85rem",
+                          fontSize: "0.82rem",
+                          color: "var(--fg-muted)",
+                          marginBottom: "0.8rem",
                         }}
                       >
-                        {act.description.slice(0, 85)}…
+                        {[act.category, act.date, act.location]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                      <p
+                        style={{
+                          fontSize: "0.82rem",
+                          color: "var(--fg-secondary)",
+                          lineHeight: 1.65,
+                          marginBottom: "0.9rem",
+                        }}
+                      >
+                        {act.description.slice(0, 100)}…
                       </p>
                       <button
-                        className="btn-ghost"
+                        className="btn-outline"
                         style={{
-                          padding: 0,
-                          fontSize: "0.8rem",
-                          color,
-                          gap: "0.3rem",
-                          cursor: "pointer",
+                          width: "100%",
+                          justifyContent: "center",
+                          padding: "0.6rem",
+                          fontSize: "0.82rem",
                         }}
                         onClick={() => setSelected(act)}
                       >
-                        Read More
+                        View Details
                       </button>
                     </div>
                   </article>

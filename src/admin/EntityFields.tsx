@@ -57,9 +57,9 @@ export default function EntityFields({
             <>
               <div className="admin-date-range">
                 <label className="admin-date-part">
-                  <span>Tanggal mulai</span>
+                  <span>Bulan mulai</span>
                   <input
-                    type="date"
+                    type="month"
                     value={form[`${field.name}_start`] ?? ""}
                     onChange={(event) =>
                       onStartDateChange(field.name, event.target.value)
@@ -69,9 +69,9 @@ export default function EntityFields({
                 </label>
 
                 <label className="admin-date-part">
-                  <span>Tanggal akhir</span>
+                  <span>Bulan akhir</span>
                   <input
-                    type="date"
+                    type="month"
                     value={form[`${field.name}_end`] ?? ""}
                     min={form[`${field.name}_start`] ?? ""}
                     disabled={form[`${field.name}_current`] === "true"}

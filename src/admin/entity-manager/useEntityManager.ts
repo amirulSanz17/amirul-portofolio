@@ -15,6 +15,8 @@ import {
 
 import { deleteEntityRow, loadEntityRows, saveEntityRow } from "./repository"
 
+import { getEntityErrorMessage } from "./errors"
+
 import { addUploadedImages, removeImageAt, uploadEntityImages } from "./storage"
 
 export function useEntityManager(config: EntityConfig) {
@@ -46,9 +48,7 @@ export function useEntityManager(config: EntityConfig) {
     } catch (loadError) {
       console.error("Load content error:", loadError)
 
-      setError(
-        loadError instanceof Error ? loadError.message : "Gagal memuat data.",
-      )
+      setError(getEntityErrorMessage(loadError, "Gagal memuat data."))
     } finally {
       setLoading(false)
     }
@@ -187,11 +187,7 @@ export function useEntityManager(config: EntityConfig) {
     } catch (saveError) {
       console.error("Save content error:", saveError)
 
-      setError(
-        saveError instanceof Error
-          ? saveError.message
-          : "Gagal menyimpan data.",
-      )
+      setError(getEntityErrorMessage(saveError, "Gagal menyimpan data."))
     } finally {
       setSaving(false)
     }
@@ -217,11 +213,7 @@ export function useEntityManager(config: EntityConfig) {
     } catch (deleteError) {
       console.error("Delete content error:", deleteError)
 
-      setError(
-        deleteError instanceof Error
-          ? deleteError.message
-          : "Gagal menghapus data.",
-      )
+      setError(getEntityErrorMessage(deleteError, "Gagal menghapus data."))
     }
   }
 

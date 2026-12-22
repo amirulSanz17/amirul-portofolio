@@ -6,6 +6,17 @@ export interface DateRange {
 
 function parseDate(value: string, endOfPeriod = false): string {
   const trimmed = value.trim();
+  const monthInput = trimmed.match(/^(\d{4})-(\d{2})$/);
+  if (
+    monthInput &&
+    isValidDate(Number(monthInput[1]), Number(monthInput[2]), 1)
+  ) {
+    const year = Number(monthInput[1]);
+    const month = Number(monthInput[2]);
+    const day = endOfPeriod ? new Date(year, month, 0).getDate() : 1;
+    return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  }
+
   const isoDate = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (isoDate && isValidDate(Number(isoDate[1]), Number(isoDate[2]), Number(isoDate[3]))) {
     return trimmed;
@@ -72,23 +83,27 @@ export function parseDateRange(value: string): DateRange {
   };
 }
 
-function formatDate(value: string): string {
-  const [year, month, day] = value.split("-").map(Number);
+function formatMonth(value: string): string {
+  const parsed = parseDate(value);
+  const [year, month] = parsed.split("-").map(Number);
   return new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
     month: "short",
     year: "numeric",
     timeZone: "UTC",
-  }).format(new Date(Date.UTC(year, month - 1, day)));
+  }).format(new Date(Date.UTC(year, month - 1, 1)));
 }
 
 export function formatDateRange({ startDate, endDate, current }: DateRange): string {
   if (!parseDate(startDate) || (endDate && !parseDate(endDate))) return "";
-  const start = formatDate(startDate);
+  const start = formatMonth(startDate);
   if (current) return `${start} – Present`;
   if (!endDate) return start;
-  const end = formatDate(endDate);
+  const end = formatMonth(endDate);
   return start === end ? start : `${start} – ${end}`;
+}
+
+export function formatDateRangeValue(value: string): string {
+  return formatDateRange(parseDateRange(value));
 }
 
 export function sortByLatestDate<T extends { date?: string | null }>(

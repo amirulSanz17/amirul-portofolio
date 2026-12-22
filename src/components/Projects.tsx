@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import type { Project } from "../data/portfolio"
 import { supabase } from "../lib/supabase"
-import { sortByLatestDate } from "../utils/dateRange"
+import { formatDateRangeValue, sortByLatestDate } from "../utils/dateRange"
 import { normalizeImageList } from "../utils/imageList"
 import ContentCarousel from "./ContentCarousel"
 import { ProjectModal } from "./projects/ProjectModal"
@@ -66,7 +66,7 @@ export default function Projects() {
           (data ?? []).map((project) => ({
             id: project.id,
             name: project.name,
-            date: project.date ?? "",
+            date: formatDateRangeValue(project.date ?? ""),
             description: project.description ?? "",
             role: project.role ?? "",
             category: project.category ?? "",
@@ -157,37 +157,29 @@ export default function Projects() {
                   </div>
 
                   <div style={{ padding: "1.25rem" }}>
-                    <span
-                      className="tag"
-                      style={{
-                        marginBottom: "0.6rem",
-                        display: "inline-block",
-                      }}
-                    >
-                      {project.category}
-                    </span>
-
                     <h3
                       style={{
                         fontFamily: "'Instrument Sans', sans-serif",
                         fontSize: "0.97rem",
                         fontWeight: 700,
                         color: "var(--fg)",
-                        marginBottom: "0.4rem",
+                        marginBottom: "0.2rem",
                       }}
                     >
                       {project.name}
                     </h3>
 
-                    {project.date && (
+                    {(project.category || project.date) && (
                       <p
                         style={{
-                          fontSize: "0.75rem",
+                          fontSize: "0.82rem",
                           color: "var(--fg-muted)",
-                          marginBottom: "0.5rem",
+                          marginBottom: "0.8rem",
                         }}
                       >
-                        {project.date}
+                        {[project.category, project.date]
+                          .filter(Boolean)
+                          .join(" · ")}
                       </p>
                     )}
 
@@ -196,10 +188,10 @@ export default function Projects() {
                         fontSize: "0.82rem",
                         color: "var(--fg-secondary)",
                         lineHeight: 1.65,
-                        marginBottom: "0.85rem",
+                        marginBottom: "0.9rem",
                       }}
                     >
-                      {project.description}
+                      {project.description.slice(0, 100)}…
                     </p>
 
                     <div
@@ -211,7 +203,7 @@ export default function Projects() {
                       }}
                     >
                       {project.tech.map((t) => (
-                        <span key={t} className="tag tag-accent">
+                        <span key={t} className="tag">
                           {t}
                         </span>
                       ))}
@@ -233,7 +225,7 @@ export default function Projects() {
                         }}
                         onClick={() => setSelected(project)}
                       >
-                        View Project
+                        View Details
                       </button>
 
                       {project.github && (
