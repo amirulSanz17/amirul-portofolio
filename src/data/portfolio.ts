@@ -3,7 +3,7 @@ export const profile = {
   headline: "Information Systems Student",
   tagline: "Exploring technology, digital solutions, system analysis, and project development.",
   location: "Karawang, West Java, Indonesia",
-  email: "amirulsanz17@gmail.com",
+  email: "amirulichsanndina@gmail.com",
   github: "https://github.com/amirulSanz17",
   linkedin: "https://www.linkedin.com/in/amirul-ichsandina/",
   instagram: "https://www.instagram.com/ichsanz_17",
