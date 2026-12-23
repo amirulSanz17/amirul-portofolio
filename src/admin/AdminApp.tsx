@@ -86,7 +86,11 @@ export default function AdminApp() {
   useEffect(() => {
     if (!session) return
 
-    if (session.user.id === "c8ba1928-67f3-48df-9cb5-94a2041eee42") return
+    const isAdmin =
+      session.user.id === "c8ba1928-67f3-48df-9cb5-94a2041eee42" ||
+      session.user.app_metadata.role === "admin"
+
+    if (isAdmin) return
 
     setAuthError("Akun ini tidak memiliki akses admin.")
 
@@ -95,8 +99,6 @@ export default function AdminApp() {
     supabase.auth.signOut({ scope: "local" }).then(({ error }) => {
       if (error) {
         console.error("Supabase sign-out error:", error.message)
-
-        setAuthError(`Akun ini tidak memiliki akses admin. ${error.message}`)
       }
     })
   }, [session])
@@ -218,6 +220,7 @@ export default function AdminApp() {
   return (
     <AdminLayout
       email={session.user.email ?? ""}
+      currentPath={path}
       onReturnToPortfolio={returnToPortfolio}
     >
       {page}
