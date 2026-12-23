@@ -1,7 +1,7 @@
 export const profile = {
   name: "Amirul Ichsandina",
   headline: "Information Systems Student",
-  tagline: "Exploring technology, digital solutions, system analysis, and project development.",
+  tagline: "Exploring technology, digital solutions, system analysis, netowrking and web development.",
   location: "Karawang, West Java, Indonesia",
   email: "amirulichsanndina@gmail.com",
   github: "https://github.com/amirulSanz17",
