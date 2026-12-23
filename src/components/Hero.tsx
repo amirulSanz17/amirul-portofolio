@@ -8,7 +8,7 @@ import { profile } from "../data/portfolio"
  * Ukuran ideal:   min 600×750 px, format portrait.
  * ─────────────────────────────────────────────────────────────────────────────
  */
-const PROFILE_PHOTO = "https://hztgkyxfvpmkfngkujia.supabase.co/storage/v1/object/public/portfolio/profile/profile.jpeg"
+const PROFILE_PHOTO = "https://hztgkyxfvpmkfngkujia.supabase.co/storage/v1/object/public/portfolio/profile/hero.jpeg"
 
 export default function Hero() {
   const scrollTo = (id: string) =>
