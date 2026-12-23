@@ -409,7 +409,7 @@ export default function Achievements() {
                         style={{
                           width: "100%",
                           justifyContent: "center",
-                          padding: "0.6rem",
+                          padding: "0.6rem 0.75rem",
                           fontSize: "0.82rem",
                         }}
                         onClick={() => setSelected(ach)}

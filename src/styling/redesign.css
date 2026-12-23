@@ -468,19 +468,6 @@ nav > .container > button:first-child {
   font-size: 0.68rem;
 }
 
-#experience .exp-grid article > div:nth-child(2) > button {
-  width: fit-content !important;
-  margin-top: 0.85rem !important;
-  border-bottom: 1px solid var(--border-strong) !important;
-  color: var(--fg-secondary) !important;
-  text-align: left !important;
-}
-
-#experience .exp-grid article > div:nth-child(2) > button:hover {
-  border-color: var(--accent) !important;
-  color: var(--accent) !important;
-}
-
 #projects .proj-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 1.25rem !important;
@@ -511,16 +498,6 @@ nav > .container > button:first-child {
 
 #projects .proj-grid > article > div:nth-child(2) {
   padding: clamp(1.15rem, 2.5vw, 2rem) !important;
-}
-
-#projects .proj-grid article > div:nth-child(2) > button {
-  width: fit-content !important;
-  margin-top: 0.9rem !important;
-  color: var(--fg-secondary) !important;
-}
-
-#projects .proj-grid article > div:nth-child(2) > button:hover {
-  color: var(--accent) !important;
 }
 
 #achievements .ach-grid {
@@ -1095,7 +1072,29 @@ select:focus {
 #projects .content-carousel-track > article > div:nth-child(2),
 #achievements .content-carousel-track > article > div:nth-child(2),
 #activities .content-carousel-track > article > div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 1rem !important;
+}
+
+#experience .content-carousel-track > article > div:nth-child(2) > :last-child,
+#projects .content-carousel-track > article > div:nth-child(2) > :last-child,
+#achievements .content-carousel-track > article > div:nth-child(2) > :last-child,
+#activities .content-carousel-track > article > div:nth-child(2) > :last-child {
+  width: 100%;
+  margin-top: auto;
+}
+
+#experience .content-carousel-track > article > div:nth-child(2) .btn-outline,
+#projects .content-carousel-track > article > div:nth-child(2) .btn-outline,
+#achievements .content-carousel-track > article > div:nth-child(2) .btn-outline,
+#activities .content-carousel-track > article > div:nth-child(2) .btn-outline {
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem !important;
+  font-size: 0.82rem !important;
+  text-align: center;
 }
 
 #experience .content-carousel-track article h3,

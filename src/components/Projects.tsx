@@ -220,8 +220,8 @@ export default function Projects() {
                         style={{
                           flex: 1,
                           justifyContent: "center",
-                          padding: "0.55rem 0.75rem",
-                          fontSize: "0.8rem",
+                          padding: "0.6rem 0.75rem",
+                          fontSize: "0.82rem",
                         }}
                         onClick={() => setSelected(project)}
                       >

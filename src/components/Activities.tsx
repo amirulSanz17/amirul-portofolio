@@ -496,7 +496,7 @@ export default function Activities() {
                           fontSize: "0.82rem",
                           color: "var(--fg-secondary)",
                           lineHeight: 1.65,
-                          marginBottom: "0.9rem",
+                          marginBottom: "1rem",
                         }}
                       >
                         {act.description.slice(0, 100)}…
@@ -506,7 +506,7 @@ export default function Activities() {
                         style={{
                           width: "100%",
                           justifyContent: "center",
-                          padding: "0.6rem",
+                          padding: "0.6rem 0.75rem",
                           fontSize: "0.82rem",
                         }}
                         onClick={() => setSelected(act)}
