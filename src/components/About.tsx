@@ -8,7 +8,7 @@ import { profile } from "../data/portfolio"
  * Ukuran ideal:   500×600 px, portrait.
  * ─────────────────────────────────────────────────────────────────────────────
  */
-const PROFILE_PHOTO = "/images/profile/image.png"
+const PROFILE_PHOTO = "https://hztgkyxfvpmkfngkujia.supabase.co/storage/v1/object/public/portfolio/profile/about.png"
 
 export default function About() {
   const info = [
