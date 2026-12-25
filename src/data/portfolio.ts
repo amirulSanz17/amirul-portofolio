@@ -9,7 +9,7 @@ export const profile = {
   instagram: "https://www.instagram.com/ichsanz_17",
   whatsapp: "https://wa.me/62895401327573",
   about:
-    "I am an Information Systems student passionate about technology, system analysis, product development, and digital solutions. I enjoy learning through hands-on projects, team collaboration, and real-world experiences, from web application development to IoT deployment and network infrastructure.",
+    "I am an Information Systems student with hands-on experience in web development, system analysis, and technical support. I enjoy solving problems, developing practical digital solutions, and collaborating with teams through real-world projects.",
   education: "Information Systems | Universitas Singaperbangsa Karawang",
   status: "Open to internship, Freelance, Project & Collaboration",
   interests: ["Bussiness Analyst", "Network Engineer", "Product Development", "Web Development"],
